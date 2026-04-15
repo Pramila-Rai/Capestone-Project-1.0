@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poems</title>
+  <style>
+    :root {
+      --color-bg: #fef9e7;
+      --color-text: #2c1810;
+      --color-primary: #8b4513;
+      --color-secondary: #6b4e31;
+      --color-accent: #d4af37;
+      --font-body: Georgia, "Times New Roman", Times, serif;
+      --font-huge: 48px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      font-weight: 400;
+      line-height: 1.8;
+      background: linear-gradient(to bottom, var(--color-bg), #f4e8d1);
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #fff8e1, #f5e6b2);
+      border-bottom: 8px solid var(--color-accent);
+      position: relative;
+    }
+
+    header::before {
+      content: "📖";
+      font-size: 4rem;
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    header h1 {
+      font-size: clamp(2.5rem, 6vw, var(--font-huge));
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      color: var(--color-primary);
+    }
+
+    header p {
+      font-size: 1.3rem;
+      font-style: italic;
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--color-secondary);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: linear-gradient(90deg, #f5e6b2, #e8d5a3);
+      border-bottom: 3px solid var(--color-accent);
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--color-text);
+      font-weight: 500;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border: 2px solid transparent;
+    }
+
+    nav a:hover {
+      background: var(--color-primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139,69,19,0.3);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section {
+      background: rgba(255,255,255,0.9);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      margin-bottom: 3rem;
+      border: 1px solid rgba(212,175,55,0.3);
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .section::before {
+      content: "✨";
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 1.5rem;
+    }
+
+    .section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: var(--color-primary);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .post-card {
+      background: linear-gradient(145deg, #fffaf0, #f0e6d2);
+      padding: 2.5rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-card::before {
+      content: "📜";
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      opacity: 0.3;
+    }
+
+    .post-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(139,69,19,0.25);
+      border-color: var(--color-accent);
+    }
+
+    .post-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--color-text);
+      font-style: italic;
+    }
+
+    .post-excerpt {
+      color: var(--color-secondary);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .post-meta {
+      font-size: 1rem;
+      color: var(--color-secondary);
+      font-style: italic;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--color-accent);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #2c1810, #1a120b);
+      color: white;
+      text-align: center;
+      padding: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    footer a {
+      color: #d4af37;
+      text-decoration: none;
+      margin: 0 1.5rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    footer a:hover {
+      background: #d4af37;
+      color: #2c1810;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 2rem 1rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .post-card {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Poems</h1>
+    <p>Words woven into whispers of the soul</p>
+  </header>
+
+  <nav>
+    <a href="main.html">Home</a>
+    <a href="essay.html">Essays</a>
+    <a href="poem.html">Poems</a>
+    <a href="postcard.html">Postcards</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <h2>📚 The Poem Collection</h2>
+
+      <article class="post-card">
+        <div class="post-title">City of Unanswered Questions</div>
+        <div class="post-excerpt">
+          Streetlights flicker like uncertain thoughts,<br>
+          Concrete veins pulse with silent questions.<br>
+          Who builds the walls we cannot see?<br>
+          Invisible borders, policy's decree.
+        </div>
+        <div class="post-meta">March 10, 2026 • 3 min read</div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-title">Data Has No Pulse</div>
+        <div class="post-excerpt">
+          Numbers march in perfect rows,<br>
+          Algorithms whisper what they know.<br>
+          But faces fade beyond the chart,<br>
+          Lives that statistics tore apart.
+        </div>
+        <div class="post-meta">January 25, 2026 </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-title">Nightshift on the Road</div>
+        <div class="post-excerpt">
+          Headlights weave through midnight's net,<br>
+          Rickshaws dance where shadows met.<br>
+          Quiet courage lights the way,<br>
+          Through the hours before the day.
+        </div>
+        <div class="post-meta">February 14, 2026 </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#contact">Contact</a>
+    <a href="#terms">Terms of Use</a>
+    <a href="#privacy">Privacy</a>
+  </footer>
+</body>
+</html>

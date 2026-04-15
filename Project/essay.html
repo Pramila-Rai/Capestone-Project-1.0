@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essays</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      background:linear-gradient(135deg, #fef9f2 0%, #f0e8d9 50%, #e8d5c4 100%);;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #222;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      border: 1px solid #eee;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      background: #007cba;
+      color: white;
+      border-color: #007cba;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #222;
+    }
+
+    .essay-card {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #007cba;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .essay-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .essay-title a {
+      color: #222;
+      text-decoration: none;
+    }
+
+    .essay-title a:hover {
+      color: #007cba;
+    }
+
+    .essay-excerpt {
+      color: #666;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .essay-meta {
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Essays</h1>
+    <p class="subtitle">Deep dives into world of essays</p>
+  </header>
+
+  <nav>
+    <a href="main.html">Home</a>
+    <a href="essay.html">Essays</a>
+    <a href="poem.html">Poems</a>
+    <a href="postcard.html">Postcards</a>
+  </nav>
+
+  <main>
+    <h2>Latest Essays</h2>
+    
+    <article class="essay-card">
+      <div class="essay-title">
+        <a href="https://docs.google.com/document/d/17e73Lgnvq_Wknn1Lm42MLKMtGmWLQwQuBtoT5wDGpbo/edit?usp=sharing">
+          Beti Padhau Beti Bachau (BPBB)
+        </a>
+      </div>
+      <div class="essay-excerpt">
+        A campaign that brought hope but got lost somewhere along the way.
+      </div>
+      <div class="essay-meta">March 15, 2026 • 12 min read</div>
+    </article>
+
+    <article class="essay-card">
+      <div class="essay-title">
+        <a href="https://docs.google.com/document/d/1GLeg-Ocy_-8zQ2mqJkX11wjX2-lqNmJWjmlpjvklDTo/edit?usp=sharing">
+          A Comparative Analysis of Two Studies on Aggressive Driving
+        </a>
+      </div>
+      <div class="essay-excerpt">
+        Aggressive driving poses a significant danger on roads worldwide.
+      </div>
+      <div class="essay-meta">April 1, 2026 • 8 min read</div>
+    </article>
+
+    <article class="essay-card">
+      <div class="essay-title">
+        <a href="https://docs.google.com/document/d/1FkLjJuPz3e-ZerJjkhkZhIIs5rLePUiFD530DNutrgQ/edit?usp=sharing">
+          Festive Economy
+        </a>
+      </div>
+      <div class="essay-excerpt">
+        The time of Dashain and Tihar is the festive season in Nepal.
+      </div>
+      <div class="essay-meta">February 20, 2026 • 15 min read</div>
+    </article>
+  </main>
+</body>
+</html>

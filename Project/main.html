@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thought Vault</title>
+    <style>
+        :root {
+            --color-bg: #4d3838;
+            --color-text: #fffcfc;
+            --color-primary: #106bff;
+            --color-secondary: #d3f39e;
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-huge: 42px;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            font-weight: 400;
+            line-height: 1.7;
+            background: var(--color-bg);
+        }
+
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #000000, #060707);
+        }
+
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, var(--font-huge));
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1.5rem;
+            background: #2d272e;
+            border-bottom: 1px solid #dee2e6;
+            flex-wrap: wrap;
+        }
+
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-secondary);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+
+
+        nav a:hover {
+            background: var(--color-primary);
+            color: rgb(15, 15, 15);
+        }
+
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            gap: 4rem;
+            grid-template-columns: 1fr 2fr;
+        }
+
+
+        .author-section {
+            grid-row: 1 / 3;
+        }
+
+
+        .author-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+
+        .author-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+
+        .section {
+            background: rgb(0, 0, 0);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+
+        .section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+
+        .post-card {
+            background: #000000;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            transition: box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+
+        .post-card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+
+        .post-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+
+        .post-excerpt {
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+
+        .post-meta {
+            font-size: 0.9rem;
+            color: var(--color-secondary);
+        }
+
+
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+
+        footer a {
+            color: #000000;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+
+        footer a:hover {
+            color: white;
+        }
+
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+           
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+      
+        <h1>Collection of Thoughts</h1>
+        <p>Welcome to my online home. Essays, poems, and postcards on writing, policy, and life.</p>
+    </header>
+
+
+    <nav>
+        <a href="main.html">Home</a>
+        <a href="essay.html">Essays</a>
+        <a href="poem.html">Poems</a>
+        <a href="postcard.html">Postcards</a>
+        
+    </nav>
+
+
+    <main>
+        <section class="author-section section">
+            <h2>Pramila Rai</h2>
+            <img src="https://i.pinimg.com/736x/55/31/60/553160754195ddec901dee230b722f19.jpg" alt="Pramila Rai" class="author-img">
+            <p>Writing about public policy, AI, women empowerment, and the stories that shape our world.</p>
+        </section>
+
+
+        <section class="section">
+            <h2>Latest Essays</h2>
+            <div class="post-card" onclick="loadPost('buenos-aires')">
+                <div class="post-title"><a href="https://docs.google.com/document/d/17e73Lgnvq_Wknn1Lm42MLKMtGmWLQwQuBtoT5wDGpbo/edit?usp=sharing">Beti Padhau Beti Bachau (BPBB)</a></div>
+                <div class="post-excerpt">A campaign that brought hope but got lost somewhere along the way.</div>
+                <div class="post-meta">March 15, 2026 • 12 min read</div>
+            </div>
+            <div class="post-card" onclick="loadPost('peter-thiel')">
+                <div class="post-title"><a href="https://docs.google.com/document/d/1GLeg-Ocy_-8zQ2mqJkX11wjX2-lqNmJWjmlpjvklDTo/edit?usp=sharing">A Comparative Analysis of Two Studies on Aggressive Driving
+</a></div>
+                <div class="post-excerpt">Aggressive driving poses a significant danger on roads worldwide</div>
+                <div class="post-meta">April 1, 2026 • 8 min read</div>
+            </div>
+            <div class="post-card" onclick="loadPost('practice')">
+                <div class="post-title"><a href="https://docs.google.com/document/d/1FkLjJuPz3e-ZerJjkhkZhIIs5rLePUiFD530DNutrgQ/edit?usp=sharing">Festive economy</a></div>
+                <div class="post-excerpt">The time of Dashain and Tihar is the festive season in Nepal.</div>
+                <div class="post-meta">February 20, 2026 • 15 min read</div>
+            </div>
+        </section>
+
+
+        <section class="section">
+            <h2>Notebook</h2>
+            <div class="post-card">
+                <div class="post-title">A Divine Intuition on Policy</div>
+                <div class="post-excerpt">Blending analytical rigor with intuitive leaps in public policy making.</div>
+                <div class="post-meta">April 7, 2026</div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <a href="#contact">Contact</a>
+        <a href="#terms">Terms of Use</a>
+        <a href="#privacy">Privacy</a>
+    </footer>
+
+
+    <script>
+        function loadPost(id) {
+            // Simulate loading a post - in real site, fetch content dynamically
+            alert(`Loading post: ${id}\n\nIn a full site, this would load the essay in a modal or new page.`);
+            // Example: window.location.href = `post.html?id=${id}`;
+        }
+
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('nav a[href ="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+
+        // Add some interactivity - fade in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+
+        document.querySelectorAll('.section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+

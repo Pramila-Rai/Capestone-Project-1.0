@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login/Signup</title>
+<style>
+body { font-family: Arial; background: #f4f4f4; }
+.container { width: 350px; margin: 80px auto; padding: 30px; background: white; border-radius: 8px; }
+h2 { text-align: center; }
+input { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; }
+button { width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+button:hover { background: #45a049; }
+.hidden { display: none; }
+#result { text-align: center; margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+
+<div class="container">
+  <h2 id="title">Login</h2>
+ 
+  <!-- Login -->
+  <div id="login">
+    Email: <input id="email" type="email"><br>
+    Password: <input id="pass" type="password"><br>
+    <button onclick="login()">Login</button>
+  </div>
+ 
+  <!-- Signup -->
+  <div id="signup" class="hidden">
+    Email: <input id="email2" type="email"><br>
+    Password: <input id="pass2" type="password"><br>
+    Confirm: <input id="pass3" type="password"><br>
+    <button onclick="signup()">Sign Up</button>
+  </div>
+ 
+  <div id="result"></div>
+  <p style="text-align:center; margin-top:20px;">
+    <a href="#" onclick="switchForm()" style="color:#4CAF50;">Switch to Sign Up</a>
+  </p>
+</div>
+
+
+<script>
+function switchForm() {
+  let loginDiv = document.getElementById('login');
+  let signupDiv = document.getElementById('signup');
+  let title = document.getElementById('title');
+ 
+  if (loginDiv.style.display != 'none') {
+    loginDiv.className = 'hidden';
+    signupDiv.className = '';
+    title.innerHTML = 'Sign Up';
+    document.querySelector('a').innerHTML = 'Switch to Login';
+  } else {
+    loginDiv.className = '';
+    signupDiv.className = 'hidden';
+    title.innerHTML = 'Login';
+    document.querySelector('a').innerHTML = 'Switch to Sign Up';
+  }
+  document.getElementById('result').innerHTML = '';
+}
+
+
+function login() {
+  let email = document.getElementById('email').value;
+  let pass = document.getElementById('pass').value;
+ 
+  if (email && pass.length > 5) {
+    document.getElementById('result').innerHTML = 'Login Success!';
+window.location.href = "main.html"
+  
+
+  } else {
+    document.getElementById('result').innerHTML = 'Enter valid email & password (6+ chars)';
+  }
+}
+
+
+function signup() {
+  let email = document.getElementById('email2').value;
+  let pass = document.getElementById('pass2').value;
+  let confirm = document.getElementById('pass3').value;
+ 
+  if (email && pass.length > 5 && pass == confirm) {
+    document.getElementById('result').innerHTML = 'Account Created!';
+    console.log('Signup:', email);
+  } else {
+    document.getElementById('result').innerHTML = 'Check email & passwords match (6+ chars)';
+  }
+}
+</script>
+
+
+</body>
+</html>
+

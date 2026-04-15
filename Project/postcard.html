@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postcard Gallery</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .postcard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .postcard {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .postcard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .postcard-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .postcard-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .postcard-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .search-input {
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            width: 300px;
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: #007bff;
+        }
+        
+        nav {
+            margin-top: 20px;
+        }
+        
+        nav a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Postcard Gallery</h1>
+            <p class="subtitle">Discover beautiful postcards from around the world</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search postcards...">
+            </div>
+            
+            <nav>
+                <a href="main.html">🏠 Home</a>
+                
+            </nav>
+        </header>
+        
+        <div id="postcardContainer" class="postcard-container">
+            <!-- Postcards appear here by magic! -->
+        </div>
+    </div>
+
+    <script>
+        // All your beautiful postcards
+        const postcards = [
+            {
+                id: 1,
+                title: "Window",
+                description: "Window to outside world",
+                imageUrl: "https://i.pinimg.com/1200x/3d/ec/49/3dec494b6a9def2e2ba0a89437917e0e.jpg",
+                tags: ["outside"]
+            },
+            {
+                id: 2,
+                title: "European Architecture",
+                description: "The styling of ISKCON",
+                imageUrl: "https://i.pinimg.com/1200x/56/bd/f3/56bdf3278d6d4400620c7e47fd825cca.jpg",
+                tags: ["temple"]
+            },
+            {
+                id: 3,
+                title: "Lord Vishnu",
+                description: "Lord Vishu at Isckon",
+                imageUrl: "https://i.pinimg.com/1200x/e6/80/f1/e680f13565298f68d5d195e88f01dc9f.jpg",
+                tags: ["city", "urban", "night"]
+            },
+            {
+                id: 4,
+                title: "Evening sky",
+                description: "Purple Sky",
+                imageUrl: "https://i.pinimg.com/1200x/36/3d/7b/363d7bb05308a645932c4fdd1ed5558c.jpg",
+                tags: ["nature"]
+            },
+            {
+                id: 5,
+                title: "Lighting",
+                description: "Going around lightning",
+                imageUrl: "https://i.pinimg.com/1200x/5d/0c/e9/5d0ce9db26bf4918ab9c60b7c4647dd0.jpg",
+                tags: ["lights"]
+            },
+            {
+                id: 6,
+                title: "Lights",
+                description: "Decoration lights",
+                imageUrl: "https://i.pinimg.com/1200x/3a/61/87/3a6187b0945a95590973ca6400f0c003.jpg",
+                tags: ["decor"]
+            }
+        ];
+
+        // Get page elements
+        const postcardContainer = document.getElementById('postcardContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        // CREATE postcard (NO BUTTON, NO POPUP!)
+        function createPostcard(postcard) {
+            const postcardElement = document.createElement('div');
+            postcardElement.className = 'postcard';
+            postcardElement.dataset.tags = postcard.tags.join(' ');
+
+            postcardElement.innerHTML = `
+                <div class="postcard-image" style="background-image: url('${postcard.imageUrl}');"></div>
+                <h3 class="postcard-title">${postcard.title}</h3>
+                <p class="postcard-description">${postcard.description}</p>
+            `;
+
+            return postcardElement;
+        }
+
+        // Show postcards
+        function displayPostcards(postcardList) {
+            postcardContainer.innerHTML = '';
+            postcardList.forEach(postcard => {
+                postcardContainer.appendChild(createPostcard(postcard));
+            });
+        }
+
+        // Search filter
+        function filterPostcards(searchTerm) {
+            const searchLower = searchTerm.toLowerCase();
+            const filtered = postcards.filter(postcard =>
+                postcard.title.toLowerCase().includes(searchLower) ||
+                postcard.description.toLowerCase().includes(searchLower) ||
+                postcard.tags.some(tag => tag.toLowerCase().includes(searchLower))
+            );
+            displayPostcards(filtered);
+        }
+
+        // Search as you type
+        searchInput.addEventListener('input', (e) => {
+            filterPostcards(e.target.value);
+        });
+
+        // Load all postcards when page opens
+        displayPostcards(postcards);
+    </script>
+</body>
+</html>
